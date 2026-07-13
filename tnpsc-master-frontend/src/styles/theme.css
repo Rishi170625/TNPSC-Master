@@ -1,0 +1,277 @@
+:root {
+  /* Color tokens */
+  --tm-navy: #16213e;
+  --tm-navy-deep: #0e1730;
+  --tm-gold: #e3a238;
+  --tm-gold-soft: #f2c876;
+  --tm-paper: #faf8f3;
+  --tm-paper-raised: #ffffff;
+  --tm-ink: #232323;
+  --tm-ink-muted: #5c5c5c;
+  --tm-border: #e2dfd6;
+  --tm-success: #2f855a;
+  --tm-danger: #b3432b;
+
+  /* Type tokens */
+  --tm-font-display: 'Fraunces', Georgia, serif;
+  --tm-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --tm-font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--tm-paper);
+  color: var(--tm-ink);
+  font-family: var(--tm-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.tm-display {
+  font-family: var(--tm-font-display);
+  color: var(--tm-navy);
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--tm-navy);
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--tm-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.tm-btn-primary {
+  background: var(--tm-navy);
+  border: 1px solid var(--tm-navy);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 6px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.tm-btn-primary:hover {
+  background: var(--tm-navy-deep);
+  color: #fff;
+}
+.tm-btn-primary:active {
+  transform: translateY(1px);
+}
+.tm-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tm-link-gold {
+  color: var(--tm-navy);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid var(--tm-gold);
+}
+.tm-link-gold:hover {
+  color: var(--tm-navy-deep);
+}
+
+/* ---------- Auth layout: split screen ---------- */
+.tm-auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 992px) {
+  .tm-auth-shell {
+    grid-template-columns: 5fr 6fr;
+  }
+}
+
+.tm-auth-side {
+  background: var(--tm-navy);
+  color: #fff;
+  padding: 3rem 3rem;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 992px) {
+  .tm-auth-side {
+    display: flex;
+  }
+}
+
+.tm-auth-side::after {
+  content: '';
+  position: absolute;
+  right: -120px;
+  bottom: -120px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(227, 162, 56, 0.25), transparent 70%);
+}
+
+.tm-auth-form-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+/* ---------- Signature element: the "Hall Ticket" card ---------- */
+/* Styled after a TNPSC exam hall ticket: perforated edge, ruled fields, corner seal */
+.tm-hall-ticket {
+  background: var(--tm-paper-raised);
+  border: 1px solid var(--tm-border);
+  border-radius: 10px;
+  width: 100%;
+  max-width: 440px;
+  padding: 2.25rem 2rem 1.75rem;
+  position: relative;
+  box-shadow: 0 24px 48px -24px rgba(22, 33, 62, 0.25);
+}
+
+.tm-hall-ticket::before {
+  /* perforation row along the top, evoking a tear-off admit card */
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background-image: radial-gradient(circle, var(--tm-border) 1.5px, transparent 1.6px);
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+}
+
+.tm-hall-ticket-eyebrow {
+  font-family: var(--tm-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tm-ink-muted);
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--tm-border);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.tm-hall-ticket-eyebrow span.tm-seal {
+  color: var(--tm-gold);
+  font-weight: 700;
+}
+
+/* ---------- Form elements ---------- */
+.tm-field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tm-navy);
+  margin-bottom: 0.35rem;
+}
+
+.tm-input {
+  border: 1px solid var(--tm-border);
+  border-radius: 6px;
+  padding: 0.65rem 0.85rem;
+  width: 100%;
+  font-family: var(--tm-font-body);
+  background: var(--tm-paper-raised);
+}
+
+.tm-input:focus {
+  border-color: var(--tm-navy);
+}
+
+.tm-input.is-invalid {
+  border-color: var(--tm-danger);
+}
+
+.tm-error-text {
+  color: var(--tm-danger);
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+.tm-banner-error {
+  background: #fbe9e4;
+  border: 1px solid var(--tm-danger);
+  color: var(--tm-danger);
+  border-radius: 6px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Stat ticker on the auth side panel ---------- */
+.tm-stat-row {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.tm-stat-number {
+  font-family: var(--tm-font-display);
+  font-size: 1.9rem;
+  color: var(--tm-gold-soft);
+  line-height: 1;
+}
+
+.tm-stat-label {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 0.25rem;
+}
+
+/* ---------- App shell (post-login) ---------- */
+.tm-app-navbar {
+  background: var(--tm-navy);
+}
+
+.tm-app-navbar .tm-brand {
+  font-family: var(--tm-font-display);
+  color: #fff;
+  font-weight: 600;
+}
+
+.tm-badge-role {
+  font-family: var(--tm-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--tm-gold);
+  color: var(--tm-navy-deep);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
